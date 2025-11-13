@@ -1,7 +1,7 @@
 Welcome to the Youth Secure Check-in documentation! This wiki provides comprehensive guides for installation, configuration, and usage.
 
 
-## 📚 Table of Contents
+## Table of Contents
 
 ### Getting Started
 - [Installation Guide](#installation-guide)
