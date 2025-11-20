@@ -1,26 +1,69 @@
+# Installation Guide
 
-### System Requirements
+## Choose Your Deployment Method
 
-**Minimum Requirements:**
-- Operating System: Windows 10+, macOS 10.15+, or Linux (Ubuntu 20.04+)
-- Python: 3.10 or higher
-- RAM: 512 MB
-- Disk Space: 100 MB
-- Browser: Chrome 90+, Firefox 88+, Safari 14+, or Edge 90+
+### 🐳 Docker (Recommended)
+
+**Fastest way to get started - deploy in 30 seconds!**
+
+#### Prerequisites
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/Mac)
+- OR Docker Engine + Docker Compose (Linux)
+
+#### Quick Start
+
+```bash
+# Download configuration files
+curl -O https://raw.githubusercontent.com/mrcrunchybeans/youth-secure-checkin/master/docker-compose.yml
+curl -O https://raw.githubusercontent.com/mrcrunchybeans/youth-secure-checkin/master/.env.docker
+mv .env.docker .env
+
+# Edit .env with your secure SECRET_KEY and DEVELOPER_PASSWORD
+
+# Start application
+docker-compose up -d
+
+# Access at http://localhost:5000
+```
+
+**Try the Demo:**
+```bash
+curl -O https://raw.githubusercontent.com/mrcrunchybeans/youth-secure-checkin/master/docker-compose.demo.yml
+mv docker-compose.demo.yml docker-compose.yml
+docker-compose up -d
+
+# Demo credentials: demo123 / demo2025
+# Test phone numbers: 555-0101 through 555-0108
+```
+
+See [DOCKER.md](https://github.com/mrcrunchybeans/youth-secure-checkin/blob/master/DOCKER.md) for complete Docker guide.
+
+---
+
+### 🐍 Manual Python Installation
+
+**For development or custom deployments.**
+
+#### System Requirements
+
+**Minimum:**
+- Python 3.10+
+- 512 MB RAM
+- 100 MB disk space
+- Modern browser
 
 **Recommended for Production:**
-- Operating System: Ubuntu 22.04 LTS or Debian 11+
-- Python: 3.11+
-- RAM: 1 GB
-- Disk Space: 1 GB
-- Nginx or Apache reverse proxy
-- SSL/TLS certificate
+- Python 3.11+
+- 1 GB RAM
+- 1 GB disk space
+- Reverse proxy (Nginx/Caddy)
+- SSL certificate
 
-### Step 1: Install Python
+#### Step 1: Install Python
 
 **Windows:**
-1. Download Python from [python.org](https://www.python.org/downloads/)
-2. Run installer, check "Add Python to PATH"
+1. Download from [python.org](https://www.python.org/downloads/)
+2. Check "Add Python to PATH"
 3. Verify: `python --version`
 
 **macOS:**
@@ -34,62 +77,35 @@ sudo apt update
 sudo apt install python3.11 python3.11-venv python3-pip
 ```
 
-### Step 2: Clone Repository
+#### Step 2: Clone Repository
 
 ```bash
-# Using HTTPS
 git clone https://github.com/mrcrunchybeans/youth-secure-checkin.git
 cd youth-secure-checkin
-
-# Using SSH (if you have SSH keys configured)
-git clone git@github.com:mrcrunchybeans/youth-secure-checkin.git
-cd youth-secure-checkin
 ```
 
-### Step 3: Create Virtual Environment
+#### Step 3: Setup Virtual Environment
 
-**All Platforms:**
 ```bash
 python -m venv venv
+
+# Activate:
+venv\Scripts\Activate.ps1  # Windows PowerShell
+# source venv/bin/activate  # macOS/Linux
 ```
 
-**Activate Virtual Environment:**
-
-Windows (PowerShell):
-```powershell
-venv\Scripts\Activate.ps1
-```
-
-Windows (Command Prompt):
-```cmd
-venv\Scripts\activate.bat
-```
-
-macOS/Linux:
-```bash
-source venv/bin/activate
-```
-
-### Step 4: Install Dependencies
+#### Step 4: Install Dependencies
 
 ```bash
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Step 5: Configure Environment
+#### Step 5: Configure Environment
 
 ```bash
-# Copy example environment file
 cp .env.example .env
-```
-
-Edit `.env` with your preferred text editor:
-
-```ini
-# .env
-SECRET_KEY=your_generated_secret_key_here
-DEVELOPER_PASSWORD=your_secure_developer_password
+# Edit .env with SECRET_KEY and DEVELOPER_PASSWORD
 ```
 
 **Generate SECRET_KEY:**
@@ -97,29 +113,29 @@ DEVELOPER_PASSWORD=your_secure_developer_password
 python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-### Step 6: Initialize Database
+#### Step 6: Initialize & Run
 
 ```bash
 python -c "from app import init_db; init_db()"
-```
-
-You should see: `Database initialized successfully!`
-
-### Step 7: Run Application
-
-**Development Mode:**
-```bash
 python app.py
 ```
 
-**Production Mode** (see [Production Deployment](#production-deployment))
-
-### Step 8: Access Application
-
-Open your browser to:
-- Local: `http://localhost:5000`
-- Network: `http://YOUR_IP:5000`
-
-You'll be redirected to the setup wizard automatically!
+Access at http://localhost:5000 and complete setup wizard!
 
 ---
+
+## Next Steps
+
+After installation:
+1. Complete [First-Time Setup](First‐Time-Setup) wizard
+2. Follow [Quick Start Tutorial](Quick-Start-Tutorial)
+3. Configure [Security Settings](Security-Settings)
+4. Set up [Family Management](Family-Management)
+
+## Troubleshooting
+
+- **Port 5000 in use**: Change port in docker-compose.yml or app.py
+- **Permission errors**: Run with appropriate user permissions
+- **Database errors**: Delete data/checkin.db and reinitialize
+
+See [Troubleshooting](Troubleshooting) for more help.
